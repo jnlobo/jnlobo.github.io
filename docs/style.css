@@ -2,6 +2,4 @@
 
 /* Use the original artwork, with precise image-specific framing. */
 .work-cover img,.detail-cover img{position:absolute;max-width:none;width:var(--crop-w,100%);height:var(--crop-h,100%);left:var(--crop-x,0%);top:var(--crop-y,0%);object-fit:cover}
-.work-cover[data-cover="paraiso"]{--crop-w:100.00000%;--crop-h:150.00000%;--crop-x:0.00000%;--crop-y:-5.00000%;aspect-ratio:800/800}
-.detail-cover[data-cover="paraiso"]{--crop-w:100.00000%;--crop-h:100.00000%;--crop-x:0.00000%;--crop-y:0.00000%;aspect-ratio:800/1200}
 
