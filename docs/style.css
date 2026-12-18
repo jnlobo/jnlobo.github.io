@@ -4,8 +4,6 @@
 .work-cover img,.detail-cover img{position:absolute;max-width:none;width:var(--crop-w,100%);height:var(--crop-h,100%);left:var(--crop-x,0%);top:var(--crop-y,0%);object-fit:cover}
 .work-cover[data-cover="mapearte"]{--crop-w:112.42830%;--crop-h:104.78011%;--crop-x:-5.92734%;--crop-y:-1.91205%;aspect-ratio:523/523}
 .detail-cover[data-cover="mapearte"]{--crop-w:104.44050%;--crop-h:104.78011%;--crop-x:-1.77620%;--crop-y:-1.91205%;aspect-ratio:563/523}
-.work-cover[data-cover="peregrinacao"]{--crop-w:105.05952%;--crop-h:105.05952%;--crop-x:-1.78571%;--crop-y:-1.78571%;aspect-ratio:336/336}
-.detail-cover[data-cover="peregrinacao"]{--crop-w:104.74777%;--crop-h:105.05952%;--crop-x:-1.78042%;--crop-y:-1.78571%;aspect-ratio:337/336}
 .work-cover[data-cover="paraiso"]{--crop-w:100.00000%;--crop-h:150.00000%;--crop-x:0.00000%;--crop-y:-5.00000%;aspect-ratio:800/800}
 .detail-cover[data-cover="paraiso"]{--crop-w:100.00000%;--crop-h:100.00000%;--crop-x:0.00000%;--crop-y:0.00000%;aspect-ratio:800/1200}
 
