@@ -2,8 +2,6 @@
 
 /* Use the original artwork, with precise image-specific framing. */
 .work-cover img,.detail-cover img{position:absolute;max-width:none;width:var(--crop-w,100%);height:var(--crop-h,100%);left:var(--crop-x,0%);top:var(--crop-y,0%);object-fit:cover}
-.work-cover[data-cover="assuncao"]{--crop-w:106.80473%;--crop-h:139.34911%;--crop-x:-2.36686%;--crop-y:-2.95858%;aspect-ratio:338/338}
-.detail-cover[data-cover="assuncao"]{--crop-w:106.80473%;--crop-h:104.89978%;--crop-x:-2.36686%;--crop-y:-1.78174%;aspect-ratio:338/449}
 .work-cover[data-cover="convagar"]{--crop-w:166.04361%;--crop-h:105.29595%;--crop-x:-32.71028%;--crop-y:-1.86916%;aspect-ratio:321/321}
 .detail-cover[data-cover="convagar"]{--crop-w:103.29457%;--crop-h:105.29595%;--crop-x:-1.16279%;--crop-y:-1.86916%;aspect-ratio:516/321}
 .work-cover[data-cover="mapearte"]{--crop-w:112.42830%;--crop-h:104.78011%;--crop-x:-5.92734%;--crop-y:-1.91205%;aspect-ratio:523/523}
