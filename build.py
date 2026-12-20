@@ -10,7 +10,7 @@ works=json.loads((BASE/'catalogo.json').read_text())
 YT='https://www.youtube.com/channel/UCxuzTeBsHKg3SQ8U8b8EvcA'
 SP='https://open.spotify.com/artist/0DnerIhxsvMZ3VpcOhY28L'
 FB='https://www.facebook.com/joao.lobo.946/'
-MAIL='jnlobo@gmail.com'
+MAIL='joaolobo.compositor@gmail.com'
 ORIGIN='https://jnlobo.github.io'
 LANG='pt'
 def L(pt,en): return en if LANG=='en' else pt
