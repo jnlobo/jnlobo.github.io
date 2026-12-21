@@ -143,6 +143,7 @@
   },
   {
     "id": "nazare",
+    "freeScore": true,
     "opus": 4,
     "title": "Olé Nazaré!",
     "year": 2024,

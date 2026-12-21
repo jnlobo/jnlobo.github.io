@@ -4,3 +4,6 @@
 .work-cover img,.detail-cover img{position:absolute;max-width:none;width:var(--crop-w,100%);height:var(--crop-h,100%);left:var(--crop-x,0%);top:var(--crop-y,0%);object-fit:cover}
 
 
+
+/* Free score availability and download panel */
+.free-scores,.score-box{border:1px solid var(--line);border-left:3px solid var(--gold);background:#fffaf1;padding:clamp(16px,2.4vw,25px);margin:0 0 25px}.free-scores h3,.score-box h2{font-size:clamp(1.35rem,2.5vw,1.8rem);letter-spacing:-.02em;margin:0 0 10px}.free-scores p,.score-box p{margin:0 0 12px}.free-scores ul{margin:0;padding-left:1.2em}.free-scores .textlink{border-bottom:1px solid var(--gold)}.score-box .actions{margin:12px 0}.score-box .score-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}.score-box .button{width:fit-content;max-width:100%;text-align:center}@media(max-width:480px){.score-box .button{width:100%;padding-inline:12px}}
