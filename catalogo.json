@@ -131,6 +131,7 @@
   },
   {
     "id": "convagar",
+    "freeScore": true,
     "opus": 5,
     "title": "Tocata Convagar",
     "year": 2024,

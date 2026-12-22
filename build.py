@@ -25,12 +25,12 @@ def score_url(w):
  return DOWNLOAD_APP+'?obra='+quote(w['id'],safe='')+'&lang='+LANG
 def score_box(w):
  if not w.get('freeScore'): return ''
- return f"""<section class="score-box" id="partitura"><h2>{tr('Partitura gratuita para banda filarmónica','Free sheet music for concert band')}</h2><p>{tr('Descarrega gratuitamente a partitura geral e as partes instrumentais de '+w['title']+' em PDF (ficheiro ZIP). Preenche o formulário para receberes a ligação por email, sem necessidade de aprovação.','Download the full score and instrumental parts of '+w['title']+' free of charge in PDF format (ZIP file). Complete the form to receive your download link by email, without manual approval.')}</p><div class="actions">{link(score_url(w),'Descarregar partitura e partes','Download score and parts','button')}</div><p class="score-note">{tr('Se não receberes o email, verifica a pasta de spam.','If the email does not arrive, check your spam folder.')}</p></section>"""
+ return f"""<section class="score-box" id="partitura"><h2>{tr('Partitura gratuita para '+w['formation'].lower(),'Free sheet music for '+w['enFormation'].lower())}</h2><p>{tr('Descarrega gratuitamente a partitura geral e as partes instrumentais de '+w['title']+' em PDF (ficheiro ZIP). Preenche o formulário para receberes a ligação por email, sem necessidade de aprovação.','Download the full score and instrumental parts of '+w['title']+' free of charge in PDF format (ZIP file). Complete the form to receive your download link by email, without manual approval.')}</p><div class="actions">{link(score_url(w),'Descarregar partitura e partes','Download score and parts','button')}</div><p class="score-note">{tr('Se não receberes o email, verifica a pasta de spam.','If the email does not arrive, check your spam folder.')}</p></section>"""
 def free_scores():
- available=[w for w in works if w.get('freeScore')]
+ available=sorted((w for w in works if w.get('freeScore')), key=lambda w: w['opus'])
  if not available: return ''
  links=''.join(f'<li>{link(page_path(LANG,w)+"#partitura",w["title"]+" — partitura e partes em PDF",w["title"]+" — score and parts in PDF","textlink")}</li>' for w in available)
- return f"""<section class="free-scores"><h3>{tr('Partituras gratuitas','Free sheet music')}</h3><p>{tr('Obras originais para banda filarmónica com partitura geral e partes disponíveis gratuitamente.','Original concert band music with full scores and parts available free of charge.')}</p><ul>{links}</ul></section>"""
+ return f"""<section class="free-scores"><h3>{tr('Partituras gratuitas','Free sheet music')}</h3><p>{tr('Obras originais com partitura geral e partes disponíveis gratuitamente.','Original works with full scores and parts available free of charge.')}</p><ul>{links}</ul></section>"""
 
 def schema_for(title,desc,work=None):
  url=absolute(LANG,work)
@@ -120,8 +120,12 @@ def render(language):
   intro=L(f"{title} (Op. {w['opus']}, {w['year']}) — {w['genre']} de João Lobo.",f"{title} (Op. {w['opus']}, {w['year']}) — {w['enGenre']} by João Lobo.")
   desc=shorten(intro+' '+L(w['description'],w['en']),width=175,placeholder='…')
   if w.get('freeScore'):
-   heading=L(f"{title} — Partitura gratuita para banda | João Lobo",f"{title} — Free concert band sheet music | João Lobo")
-   desc=L(f"Descarrega gratuitamente {title} (Op. {w['opus']}), {w['genre'].lower()} de João Lobo para banda filarmónica. Partitura geral e partes instrumentais em PDF por email.",f"Download {title} (Op. {w['opus']}) by João Lobo, an original {w['enGenre'].lower()} for concert band. Free full score and instrumental parts in PDF by email.")
+   if w['formation']=='Banda filarmónica':
+    heading=L(f"{title} — Partitura gratuita para banda | João Lobo",f"{title} — Free concert band sheet music | João Lobo")
+    desc=L(f"Descarrega gratuitamente {title} (Op. {w['opus']}), {w['genre'].lower()} de João Lobo para banda filarmónica. Partitura geral e partes instrumentais em PDF por email.",f"Download {title} (Op. {w['opus']}) by João Lobo, an original {w['enGenre'].lower()} for concert band. Free full score and instrumental parts in PDF by email.")
+   else:
+    heading=L(f"{title} — Partitura gratuita para {w['formation'].lower()} | João Lobo",f"{title} — Free {w['enFormation'].lower()} sheet music | João Lobo")
+    desc=L(f"Descarrega gratuitamente {title} (Op. {w['opus']}), obra de João Lobo para {w['formation'].lower()}. Partitura geral e partes instrumentais em PDF por email.",f"Download {title} (Op. {w['opus']}) by João Lobo for {w['enFormation'].lower()}. Free full score and instrumental parts in PDF by email.")
   (dest/'obras'/f"{w['id']}.html").write_text(wrapper(heading,desc,detail,'../',work=w),encoding='utf8')
 
 for language in ('pt','en'):
